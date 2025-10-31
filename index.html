@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚦 Système de Feux de Circulation - Documentation Complète</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #004e98;
+            --success-color: #06d6a0;
+            --warning-color: #ffd23f;
+            --danger-color: #ef476f;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-top: 76px;
+        }
+        
+        /* Navbar fixe */
+        .navbar {
+            background: rgba(26, 26, 46, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--warning-color) !important;
+        }
+        
+        /* Conteneur principal */
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 1200px;
+        }
+        
+        /* En-tête */
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            animation: fadeInDown 1s;
+        }
+        
+        /* Sections */
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-icon {
+            font-size: 2rem;
+        }
+        
+        /* Badges personnalisés */
+        .custom-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .badge-code {
+            background: #f7f7f9;
+            color: #495057;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #dee2e6;
+        }
+        
+        /* Code blocks */
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: 'CODE';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+        }
+        
+        .code-keyword {
+            color: #c678dd;
+        }
+        
+        .code-function {
+            color: #61afef;
+        }
+        
+        .code-number {
+            color: #d19a66;
+        }
+        
+        .code-comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        
+        /* Listes personnalisées */
+        .custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .custom-list li {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-list li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        /* Tableaux */
+        .table-custom {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-custom thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .table-custom tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+        
+        /* Bouton retour en haut */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--secondary-color);
+        }
+        
+        /* Diagramme de flux */
+        .flow-diagram {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre;
+            border: 2px solid #dee2e6;
+        }
+        
+        /* Cartes d'info */
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .info-card h5 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Alert personnalisé */
+        .custom-alert {
+            border-left: 5px solid;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .alert-info-custom {
+            background: #d1ecf1;
+            border-left-color: #0dcaf0;
+            color: #055160;
+        }
+        
+        .alert-success-custom {
+            background: #d1e7dd;
+            border-left-color: #198754;
+            color: #0a3622;
+        }
+        
+        .alert-warning-custom {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #664d03;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Accordéon personnalisé */
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* Étoiles d'importance */
+        .stars {
+            color: #ffd23f;
+        }
+        
+        /* Navigation latérale */
+        .side-nav {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+        
+        .side-nav a {
+            color: var(--dark-color);
+            text-decoration: none;
+            padding: 8px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .side-nav a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">🚦 Documentation feux de circulation</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#vue-ensemble">Vue d'ensemble</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sections">Sections</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#flux">Flux</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tableaux">Tableaux</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Navigation latérale (masquée sur mobile) -->
+            <div class="col-lg-2 d-none d-lg-block">
+                <div class="side-nav">
+                    <h6 class="text-white mb-3">Navigation</h6>
+                    <a href="#vue-ensemble">🎯 Vue d'ensemble</a>
+                    <a href="#section1">📦 Section 1: Pins</a>
+                    <a href="#section2">⏱️ Section 2: Variables</a>
+                    <a href="#section3">⚙️ Section 3: Setup</a>
+                    <a href="#section4">🔁 Section 4: Loop</a>
+                    <a href="#section5">🔘 Section 5: Boutons</a>
+                    <a href="#section6">🔄 Section 6: Séquence auto</a>
+                    <a href="#section7">🧍 Section 7: Manuel</a>
+                    <a href="#section8">🛠️ Section 8: Utilitaires</a>
+                    <a href="#flux">🎮 Flux d'exécution</a>
+                    <a href="#concepts">💡 Concepts clés</a>
+                    <a href="#personnalisation">🎯 Personnalisation</a>
+                </div>
+            </div>
+
+            <!-- Contenu principal -->
+            <div class="col-lg-10">
+                <div class="main-container">
+                    <!-- En-tête -->
+                    <div class="header-section">
+                        <h1>📚 EXPLICATION DÉTAILLÉE DU CODE</h1>
+                        <h2>SYSTÈME DE FEUX DE CIRCULATION</h2>
+                        <p class="lead mt-3">Contrôle intelligent avec deux voies et feux piétons - Modes automatique et manuel</p>
+                    </div>
+
+                    <!-- Vue d'ensemble -->
+                    <div id="vue-ensemble" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🎯</span>
+                            Vue d'ensemble
+                        </h2>
+                        <div class="alert alert-info-custom custom-alert">
+                            <strong>À propos du système :</strong> <br> Ce programme contrôle un système de feux de circulation avec deux voies de circulation et des feux piétons. <br> Il offre deux modes : automatique et manuel.
+                        </div>
+                    </div>
+
+                    <!-- Section 1: Déclaration des pins -->
+                    <div id="section1" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">📦</span>
+                            SECTION 1 : DÉCLARATION DES PINS
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">const int</span> led_verte = <span class="code-number">2</span>;
+<span class="code-keyword">const int</span> led_jaune = <span class="code-number">3</span>;
+<span class="code-keyword">const int</span> led_rouge = <span class="code-number">4</span>;
+                         </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li><strong>Définit les numéros de pins</strong> pour chaque composant</li>
+                            <li><strong>const</strong> = valeur constante qui ne change jamais</li>
+                            <li>Chaque LED et bouton a un <strong>numéro de pin unique</strong></li>
+                        </ul>
+
+                        <h5 class="mt-4">Pourquoi c'est important :</h5>
+                        <ul class="custom-list">
+                            <li>✅ Facilite la lecture du code (on écrit <code>led_verte</code> au lieu de <code>2</code>)</li>
+                            <li>✅ Si on change le branchement, on modifie juste ici</li>
+                            <li>✅ Évite les erreurs de numéros magiques dans le code</li>
+                        </ul>
+
+                        <div class="info-card mt-4">
+                            <h5>Composants déclarés :</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>🚦 9 LEDs :</strong> 3 pour chaque voie + 3 pour les piétons</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>🔘 2 Boutons :</strong> automatique (pin 11) et manuel (pin 12)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Variables globales -->
+                    <div id="section2" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">⏱️</span>
+                            SECTION 2 : VARIABLES GLOBALES
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">int</span> delais = <span class="code-number">2000</span>;
+<span class="code-keyword">int</span> nb_clignotements = <span class="code-number">4</span>;
+                            </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li>Stocke les <strong>paramètres de configuration</strong> du système</li>
+                            <li><strong>delais</strong> = durée de base en millisecondes (2000 = 2 secondes)</li>
+                            <li><strong>nb_clignotements</strong> = combien de fois les LEDs clignotent</li>
+                        </ul>
+
+                        <h5 class="mt-4">Variables d'état des boutons :</h5>
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">int</span> statut_auto = LOW;
+<span class="code-keyword">int</span> dernier_statut_auto = LOW;
+<span class="code-keyword">unsigned long</span> dernier_temps_auto = <span class="code-number">0</span>;
+                            </pre>
+                        </div>
+
+                        <ul class="custom-list mt-3">
+                            <li><strong>statut_auto</strong> : indique si le bouton auto a été pressé</li>
+                            <li><strong>dernier_statut_auto</strong> : mémorise l'état précédent du bouton</li>
+                            <li><strong>dernier_temps_auto</strong> : mémorise le dernier moment où le bouton a été pressé</li>
+                        </ul>
+
+                        <div class="alert alert-warning-custom custom-alert mt-4">
+                            <strong>⚠️ Pourquoi c'est important :</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Permet de détecter quand le bouton passe de "non pressé" à "pressé"</li>
+                                <li>L'anti-rebond évite les faux déclenchements (quand on appuie une fois mais le système lit plusieurs fois)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Setup -->
+                    <div id="section3" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">⚙️</span>
+                            SECTION 3 : INITIALISATION (SETUP)
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">void</span> <span class="code-function">setup</span>() {
+  <span class="code-function">pinMode</span>(led_verte, OUTPUT);
+  <span class="code-function">pinMode</span>(bouton_auto, INPUT_PULLUP);
+}                          </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li>S'exécute <strong>UNE SEULE FOIS</strong> au démarrage de l'Arduino</li>
+                            <li>Configure chaque pin en mode <strong>entrée (INPUT)</strong> ou <strong>sortie (OUTPUT)</strong></li>
+                        </ul>
+
+                        <div class="accordion mt-4" id="setupAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                        Configuration des LEDs
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#setupAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-function">pinMode</span>(led_verte, OUTPUT);
+                                          </pre>
+                                        </div>
+                                        <p class="mt-3"><strong>OUTPUT</strong> = le pin peut envoyer du courant pour allumer la LED</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                        Configuration des boutons
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#setupAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+<span class="code-function">pinMode</span>(bouton_auto, INPUT_PULLUP);
+                                        </div>
+                                        <p class="mt-3"><strong>INPUT_PULLUP</strong> = le pin lit l'état du bouton + active une résistance interne</p>
+                                        <ul class="custom-list mt-3">
+                                            <li>Quand le bouton <strong>n'est PAS pressé</strong> : pin lit HIGH (5V)</li>
+                                            <li>Quand le bouton <strong>EST pressé</strong> : pin lit LOW (0V)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                        Initialisation de l'état par défaut
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#setupAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-function">digitalWrite</span>(led_verte, HIGH);
+<span class="code-function">digitalWrite</span>(led_pieton_rouge, HIGH);
+                                              </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>✅ Allume les feux verts pour les voitures</li>
+                                            <li>✅ Allume le feu rouge pour les piétons</li>
+                                            <li>✅ État de repos = circulation normale</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                        Communication série
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#setupAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+Serial.<span class="code-function">begin</span>(<span class="code-number">9600</span>);
+Serial.<span class="code-function">println</span>(<span class="code-string">"🚦 Système de feux initialisé"</span>);
+                                            </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>✅ Active la communication avec l'ordinateur</li>
+                                            <li>✅ Permet d'afficher des messages de debug</li>
+                                            <li>✅ 9600 = vitesse de communication (bauds)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Loop -->
+                    <div id="section4" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🔁</span>
+                            SECTION 4 : BOUCLE PRINCIPALE (LOOP)
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">void</span> <span class="code-function">loop</span>() {
+  <span class="code-function">lire_bouton_auto</span>();
+  <span class="code-function">lire_bouton_manuel</span>();
+
+  <span class="code-keyword">if</span> (statut_auto == HIGH) {
+    <span class="code-function">lancer_sequence_auto</span>();
+    statut_auto = LOW;
+  }
+}
+                         </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li>S'exécute <strong>EN BOUCLE à l'infini</strong> après le setup()</li>
+                            <li>Lit constamment l'état des boutons</li>
+                            <li>Lance les séquences quand un bouton est pressé</li>
+                        </ul>
+
+                        <h5 class="mt-4">Déroulement :</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>1️⃣ Vérifie les boutons</h5>
+                                    <p>(avec anti-rebond)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>2️⃣ Si bouton pressé</h5>
+                                    <p>Lance la séquence appropriée</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>3️⃣ Réinitialise</h5>
+                                    <p>Évite les répétitions</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>4️⃣ Recommence</h5>
+                                    <p>Retour au début de la boucle</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success-custom custom-alert mt-4">
+                            <strong>💡 Pourquoi réinitialiser les statuts ?</strong><br>
+                            <code>statut_auto = LOW;</code><br>
+                            Sans ça, la séquence se relancerait immédiatement. On veut qu'elle se lance une seule fois par pression.
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Gestion des boutons -->
+                    <div id="section5" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🔘</span>
+                            SECTION 5 : GESTION DES BOUTONS (ANTI-REBOND)
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">void</span> <span class="code-function">lire_bouton_auto</span>() {
+  <span class="code-keyword">int</span> lecture = <span class="code-function">digitalRead</span>(bouton_auto);
+
+  <span class="code-keyword">if</span> (lecture == LOW && dernier_statut_auto == HIGH) {
+    <span class="code-keyword">unsigned long</span> temps_actuel = <span class="code-function">millis</span>();
+    <span class="code-keyword">if</span> ((temps_actuel - dernier_temps_auto) > delai_anti_rebond) {
+      statut_auto = HIGH;
+      dernier_temps_auto = temps_actuel;
+    }
+  }
+  dernier_statut_auto = lecture;
+}
+                          </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li>✅ Lit l'état actuel du bouton (digitalRead)</li>
+                            <li>✅ Détecte le front descendant : passage de HIGH à LOW (bouton pressé)</li>
+                            <li>✅ Vérifie le délai : 50ms se sont-elles écoulées depuis la dernière pression ?</li>
+                            <li>✅ Valide la pression : active statut_auto seulement si le délai est respecté</li>
+                        </ul>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="alert alert-danger text-center">
+                                    <h5>❌ Problème sans anti-rebond</h5>
+                                    <div class="flow-diagram text-start">
+Pression physique : ────╮    ╭────
+                        │    │
+Signal électrique :  ───╯╮╭╯╮╯╭───
+                         ││ │ │
+                        Rebonds !
+                                    </div>
+                                    <p class="mb-0 mt-2">Les contacts mécaniques "rebondissent"<br>L'Arduino lit plusieurs pressions au lieu d'une</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="alert alert-success text-center">
+                                    <h5>✅ Solution avec anti-rebond</h5>
+                                    <ul class="custom-list text-start mt-3">
+                                        <li>On ignore les changements pendant 50ms</li>
+                                        <li>On ne compte qu'une seule pression</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card mt-4">
+                            <h5>⏱️ Fonction millis() :</h5>
+                            <p class="mb-0">Retourne le nombre de millisecondes depuis le démarrage. Permet de mesurer le temps écoulé entre deux événements.</p>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Séquence automatique -->
+                    <div id="section6" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🔄</span>
+                            SECTION 6 : SÉQUENCE AUTOMATIQUE COMPLÈTE
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">void</span> <span class="code-function">lancer_sequence_auto</span>() {
+  <span class="code-comment">// 1. Éteindre les feux verts</span>
+  <span class="code-function">digitalWrite</span>(led_verte, LOW);
+  <span class="code-function">digitalWrite</span>(led_verte2, LOW);
+  <span class="code-comment">// ...</span>
+}
+                      </pre>
+                        </div>
+
+                        <h5 class="mt-4">Étapes de la séquence :</h5>
+
+                        <div class="accordion mt-3" id="sequenceAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#etape1">
+                                        Étape 1 : Avertissement (Jaune clignotant)
+                                    </button>
+                                </h2>
+                                <div id="etape1" class="accordion-collapse collapse show" data-bs-parent="#sequenceAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i < nb_clignotements; i++) {
+  <span class="code-function">digitalWrite</span>(led_jaune, HIGH);
+  <span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+  <span class="code-function">digitalWrite</span>(led_jaune, LOW);
+  <span class="code-function">delay</span>(delais / <span class="code-number">4</span>);
+}
+                                        </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>Clignote 4 fois (défini par nb_clignotements)</li>
+                                            <li>Avertit les conducteurs que le feu va changer</li>
+                                            <li>delay(delais / 2) = allumé 1 seconde</li>
+                                            <li>delay(delais / 4) = éteint 0.5 seconde</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#etape2">
+                                        Étape 2 : Stop voitures (Rouge)
+                                    </button>
+                                </h2>
+                                <div id="etape2" class="accordion-collapse collapse" data-bs-parent="#sequenceAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-function">digitalWrite</span>(led_rouge, HIGH);
+<span class="code-function">digitalWrite</span>(led_rouge2, HIGH);
+                                             </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>✅ Active le feu rouge pour les deux voies</li>
+                                            <li>✅ Les voitures doivent s'arrêter</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#etape3">
+                                        Étape 3 : Transition piétons (Rouge → Jaune → Vert)
+                                    </button>
+                                </h2>
+                                <div id="etape3" class="accordion-collapse collapse" data-bs-parent="#sequenceAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-function">digitalWrite</span>(led_pieton_rouge, LOW);
+<span class="code-function">digitalWrite</span>(led_pieton_jaune, HIGH);
+<span class="code-function">delay</span>(delais / <span class="code-number">2</span>);
+<span class="code-function">digitalWrite</span>(led_pieton_jaune, LOW);
+<span class="code-function">digitalWrite</span>(led_pieton_verte, HIGH);
+                                            </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>Comme un vrai feu tricolore</li>
+                                            <li>🟡 Jaune = préparation</li>
+                                            <li>🟢 Vert = traversée autorisée</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#etape4">
+                                        Étape 4 : Temps de traversée
+                                    </button>
+                                </h2>
+                                <div id="etape4" class="accordion-collapse collapse" data-bs-parent="#sequenceAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+<span class="code-function">delay</span>(delais);
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>Les piétons ont 2 secondes pour traverser</li>
+                                            <li>Ajustable avec la variable <code>delais</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#etape5">
+                                        Étape 5 : Avertissement fin de traversée
+                                    </button>
+                                </h2>
+                                <div id="etape5" class="accordion-collapse collapse" data-bs-parent="#sequenceAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i < nb_clignotements; i++) {
+  <span class="code-function">digitalWrite</span>(led_pieton_verte, LOW);
+  <span class="code-function">delay</span>(delais / <span class="code-number">4</span>);
+  <span class="code-function">digitalWrite</span>(led_pieton_verte, HIGH);
+  <span class="code-function">delay</span>(delais / <span class="code-number">4</span>);
+}
+                                           </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>Le vert piéton clignote</li>
+                                            <li>Signale : "Dépêchez-vous, ça va changer !"</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#etape6">
+                                        Étape 6 : Retour à la normale
+                                    </button>
+                                </h2>
+                                <div id="etape6" class="accordion-collapse collapse" data-bs-parent="#sequenceAccordion">
+                                    <div class="accordion-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-function">digitalWrite</span>(led_pieton_verte, LOW);
+<span class="code-function">digitalWrite</span>(led_pieton_rouge, HIGH);
+<span class="code-function">digitalWrite</span>(led_rouge, LOW);
+<span class="code-function">digitalWrite</span>(led_verte, HIGH);
+                                           </pre>
+                                        </div>
+                                        <ul class="custom-list mt-3">
+                                            <li>🔴 Rouge pour les piétons</li>
+                                            <li>🟢 Vert pour les voitures</li>
+                                            <li>✅ Retour à l'état initial</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info-custom custom-alert mt-4">
+                            <strong>⏱️ Durée totale approximative :</strong><br>
+                            Avec delais = 2000ms : environ 15-20 secondes
+                        </div>
+                    </div>
+
+                    <!-- Section 7: Séquence manuelle -->
+                    <div id="section7" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🧍</span>
+                            SECTION 7 : SÉQUENCE MANUELLE (PASSAGE PIÉTON RAPIDE)
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">void</span> <span class="code-function">lancer_sequence_manuelle</span>() {
+  <span class="code-comment">// Rouge immédiat pour les voitures</span>
+  <span class="code-function">digitalWrite</span>(led_rouge, HIGH);
+  <span class="code-function">digitalWrite</span>(led_rouge2, HIGH);
+
+  <span class="code-comment">// Vert direct pour les piétons</span>
+  <span class="code-function">digitalWrite</span>(led_pieton_verte, HIGH);
+}
+                          </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li>Version accélérée du passage piéton</li>
+                            <li>Pas de transition progressive</li>
+                            <li>🔴 Rouge immédiat pour les voitures</li>
+                            <li>🟢 Vert direct pour les piétons</li>
+                        </ul>
+
+                        <h5 class="mt-4">Différences avec la séquence auto :</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="info-card text-center">
+                                    <h5>⚡ Plus rapide</h5>
+                                    <p class="mb-0">Pas de clignotement jaune initial</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-card text-center">
+                                    <h5>⏱️ Plus court</h5>
+                                    <p class="mb-0">Temps de traversée réduit</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-card text-center">
+                                    <h5>🚨 Priorité piéton</h5>
+                                    <p class="mb-0">Activation immédiate</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning-custom custom-alert mt-4">
+                            <strong>Clignotement final réduit :</strong>
+                            <div class="code-block mt-2">
+                                <pre>
+<span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i < nb_clignotements / <span class="code-number">2</span>; i++) {
+  <span class="code-comment">// Clignote 2 fois au lieu de 4</span>
+}
+                               </pre>
+                            </div>
+                            <p class="mb-0 mt-2">Avertissement plus court - Passage piéton d'urgence</p>
+                        </div>
+
+                        <div class="alert alert-info-custom custom-alert">
+                            <strong>⏱️ Durée totale approximative :</strong><br>
+                            Avec delais = 2000ms : environ 5-7 secondes
+                        </div>
+                    </div>
+
+                    <!-- Section 8: Utilitaires -->
+                    <div id="section8" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🛠️</span>
+                            SECTION 8 : FONCTION UTILITAIRE
+                        </h2>
+                        
+                        <div class="code-block">
+                            <pre>
+<span class="code-keyword">void</span> <span class="code-function">eteindre_toutes_leds</span>() {
+  <span class="code-function">digitalWrite</span>(led_verte, LOW);
+  <span class="code-function">digitalWrite</span>(led_jaune, LOW);
+  <span class="code-comment">// ... toutes les autres LEDs</span>
+}
+                            </pre>
+                        </div>
+
+                        <h5 class="mt-4">Ce que ça fait :</h5>
+                        <ul class="custom-list">
+                            <li>Éteint <strong>TOUTES</strong> les LEDs d'un coup</li>
+                            <li>Évite de répéter 9 fois <code>digitalWrite(led_X, LOW)</code></li>
+                        </ul>
+
+                        <h5 class="mt-4">Quand est-elle utilisée ?</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="alert alert-success-custom custom-alert text-center">
+                                    <i class="bi bi-power" style="font-size: 2rem;"></i>
+                                    <p class="mb-0 mt-2">Au démarrage dans setup()</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-success-custom custom-alert text-center">
+                                    <i class="bi bi-arrow-clockwise" style="font-size: 2rem;"></i>
+                                    <p class="mb-0 mt-2">Pour réinitialiser le système</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-success-custom custom-alert text-center">
+                                    <i class="bi bi-arrow-right-circle" style="font-size: 2rem;"></i>
+                                    <p class="mb-0 mt-2">Avant de passer à un nouvel état</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card mt-4">
+                            <h5>✅ Avantages :</h5>
+                            <ul class="mb-0">
+                                <li>Code plus propre et plus court</li>
+                                <li>Facile à maintenir</li>
+                                <li>Évite d'oublier une LED</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Résumé des fonctions -->
+                    <div id="resume-fonctions" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🔢</span>
+                            RÉSUMÉ DES FONCTIONS
+                        </h2>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-custom table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Fonction</th>
+                                        <th>Quand elle s'exécute</th>
+                                        <th>Rôle</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>setup()</code></td>
+                                        <td>1 fois au démarrage</td>
+                                        <td>Configure les pins et l'état initial</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>loop()</code></td>
+                                        <td>En boucle infinie</td>
+                                        <td>Lit les boutons et déclenche les séquences</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>lire_bouton_auto()</code></td>
+                                        <td>Appelée par loop()</td>
+                                        <td>Détecte la pression du bouton auto (avec anti-rebond)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>lire_bouton_manuel()</code></td>
+                                        <td>Appelée par loop()</td>
+                                        <td>Détecte la pression du bouton manuel (avec anti-rebond)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>lancer_sequence_auto()</code></td>
+                                        <td>Quand bouton auto pressé</td>
+                                        <td>Exécute le cycle complet des feux</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>lancer_sequence_manuelle()</code></td>
+                                        <td>Quand bouton manuel pressé</td>
+                                        <td>Passage piéton rapide</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>eteindre_toutes_leds()</code></td>
+                                        <td>Au démarrage</td>
+                                        <td>Éteint toutes les LEDs</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Flux d'exécution -->
+                    <div id="flux" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🎮</span>
+                            FLUX D'EXÉCUTION
+                        </h2>
+                        
+                        <div class="flow-diagram">
+DÉMARRAGE Arduino
+     ↓
+[setup()] ← S'exécute 1 fois
+     ↓
+  Configure les pins
+     ↓
+  Allume état initial
+     ↓
+[loop()] ← Boucle infinie commence
+     ↓
+  Lit bouton_auto
+     ↓
+  Lit bouton_manuel
+     ↓
+  Bouton pressé ? ──NON──→ Retour au début de loop()
+     ↓ OUI
+  Lance séquence
+     ↓
+  Réinitialise statut
+     ↓
+  Retour au début de loop()
+                        </div>
+                    </div>
+
+                    <!-- Concepts clés -->
+                    <div id="concepts" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">💡</span>
+                            CONCEPTS CLÉS À RETENIR
+                        </h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>1. INPUT vs OUTPUT</h5>
+                                    <ul class="mb-0">
+                                        <li><strong>OUTPUT</strong> : envoie du courant (LEDs)</li>
+                                        <li><strong>INPUT</strong> : lit un état (boutons)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>2. HIGH vs LOW</h5>
+                                    <ul class="mb-0">
+                                        <li><strong>HIGH</strong> = 5V (allumé, bouton non pressé avec pull-up)</li>
+                                        <li><strong>LOW</strong> = 0V (éteint, bouton pressé avec pull-up)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>3. delay() et timing</h5>
+                                    <ul class="mb-0">
+                                        <li><code>delay(2000)</code> = pause de 2 secondes</li>
+                                        <li>Bloque l'exécution (l'Arduino ne fait rien d'autre)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>4. Variables d'état</h5>
+                                    <ul class="mb-0">
+                                        <li>Mémorisent l'état actuel du système</li>
+                                        <li>Permettent de détecter les changements</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="info-card">
+                                    <h5>5. Anti-rebond</h5>
+                                    <ul class="mb-0">
+                                        <li>Filtre les faux signaux des boutons</li>
+                                        <li>Nécessaire pour tous les boutons mécaniques</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personnalisation -->
+                    <div id="personnalisation" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">🎯</span>
+                            PERSONNALISATION POSSIBLE
+                        </h2>
+                        
+                        <h5>Pour modifier le comportement :</h5>
+
+                        <div class="row mt-4">
+                            <div class="col-md-4">
+                                <div class="card border-primary">
+                                    <div class="card-header bg-primary text-white">
+                                        <strong>Changer la vitesse</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="code-block">
+                                            <pre>
+<span class="code-keyword">int</span> delais = <span class="code-number">3000</span>;  <span class="code-comment">// Plus lent</span>
+<span class="code-keyword">int</span> delais = <span class="code-number">1000</span>;  <span class="code-comment">// Plus rapide</span>
+   </pre>                                     
+</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="card border-warning">
+                                    <div class="card-header bg-warning">
+                                        <strong>Changer les clignotements</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="code-block">
+<span class="code-keyword">int</span> nb_clignotements = <span class="code-number">6</span>;  <span class="code-comment">// Plus</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="card border-success">
+                                    <div class="card-header bg-success text-white">
+                                        <strong>Changer l'anti-rebond</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="code-block">
+<span class="code-keyword">const unsigned long</span> delai_anti_rebond = <span class="code-number">100</span>;
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4">Effet de chaque paramètre :</h5>
+                        <ul class="custom-list">
+                            <li><strong>delais</strong> : affecte TOUTES les temporisations</li>
+                            <li><strong>nb_clignotements</strong> : avertissements plus/moins longs</li>
+                            <li><strong>delai_anti_rebond</strong> : sensibilité des boutons</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tableau récapitulatif -->
+                    <div id="tableaux" class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">📊</span>
+                            TABLEAU RÉCAPITULATIF DES SECTIONS
+                        </h2>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-custom table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Section</th>
+                                        <th>Nom</th>
+                                        <th>Ce qu'elle fait</th>
+                                        <th>Importance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>1</strong></td>
+                                        <td>Déclaration des pins</td>
+                                        <td>Définit où chaque composant est branché</td>
+                                        <td><span class="stars">⭐⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2</strong></td>
+                                        <td>Variables globales</td>
+                                        <td>Stocke les paramètres et états</td>
+                                        <td><span class="stars">⭐⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3</strong></td>
+                                        <td>setup()</td>
+                                        <td>Configure le système au démarrage</td>
+                                        <td><span class="stars">⭐⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4</strong></td>
+                                        <td>loop()</td>
+                                        <td>Boucle principale qui gère tout</td>
+                                        <td><span class="stars">⭐⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5</strong></td>
+                                        <td>Anti-rebond</td>
+                                        <td>Stabilise la lecture des boutons</td>
+                                        <td><span class="stars">⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>6</strong></td>
+                                        <td>Séquence auto</td>
+                                        <td>Cycle complet des feux</td>
+                                        <td><span class="stars">⭐⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>7</strong></td>
+                                        <td>Séquence manuelle</td>
+                                        <td>Passage piéton rapide</td>
+                                        <td><span class="stars">⭐⭐</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>8</strong></td>
+                                        <td>Utilitaires</td>
+                                        <td>Fonctions d'aide</td>
+                                        <td><span class="stars">⭐</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Améliorations possibles -->
+                    <div class="section-card fade-in">
+                        <h2 class="section-title">
+                            <span class="section-icon">✨</span>
+                            AMÉLIORATIONS POSSIBLES
+                        </h2>
+                        
+                        <div class="alert alert-success-custom custom-alert">
+                            <h5><strong>Pour aller plus loin :</strong></h5>
+                            <ul class="mb-0">
+                                <li>🔊 Ajouter un buzzer pour le signal sonore piéton</li>
+                                <li>📟 Compteur LCD pour afficher le temps restant</li>
+                                <li>🌙 Mode nuit avec clignotement jaune permanent</li>
+                                <li>👁️ Capteur de présence pour détecter les piétons</li>
+                                <li>💾 Historique des passages enregistré sur carte SD</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Conclusion -->
+                    <div class="section-card fade-in text-center">
+                        <h2 style="font-size: 2.5rem; color: var(--primary-color);">
+                            🎉 Vous maîtrisez maintenant parfaitement votre système de feux !
+                        </h2>
+                        <p class="lead mt-3">Cette documentation interactive vous accompagne dans votre apprentissage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up" style="font-size: 1.5rem;"></i>
+    </div>
+
+    <!-- Bootstrap 5.3.0 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth scroll pour tous les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Bouton retour en haut
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animation au scroll pour les cartes
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Highlight du lien actif dans la navigation latérale
+        const sections = document.querySelectorAll('.section-card');
+        const navLinks = document.querySelectorAll('.side-nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.backgroundColor = '';
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.backgroundColor = 'var(--primary-color)';
+                    link.style.color = 'white';
+                }
+            });
+        });
+
+        // Animation d'entrée pour le header
+        window.addEventListener('load', () => {
+            document.querySelector('.header-section').style.animation = 'fadeInDown 1s ease-out';
+        });
+
+        // Compteur de sections visitées (localStorage)
+        let visitedSections = new Set(JSON.parse(localStorage.getItem('visitedSections') || '[]'));
+        
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.getAttribute('id');
+                    if (sectionId) {
+                        visitedSections.add(sectionId);
+                        localStorage.setItem('visitedSections', JSON.stringify([...visitedSections]));
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(section => {
+            if (section.id) {
+                sectionObserver.observe(section);
+            }
+        });
+
+        // Log pour le développement
+        console.log('🚦 Documentation interactive chargée avec succès !');
+        console.log('📱 Version responsive activée');
+        console.log('✨ Animations et interactions prêtes');
+    </script>
+</body>
+</html>
